@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 32px;
+    width: 1480px;
+  }
+  .diagram-frame {
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 28px;
+    position: relative;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .header .badge {
+    display: inline-block;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+  }
+  .header p {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .orchestrator-bar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 14px 24px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  }
+  .orch-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .orch-tag {
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .orch-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .orch-sub {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .orch-flags {
+    display: flex;
+    gap: 8px;
+  }
+  .flag-pill {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    color: #e0f2fe;
+  }
+  .layers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1.05fr 1.15fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .layer-col {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  }
+  .layer-col.external { border-top: 5px solid #64748b; background: #f1f5f9; }
+  .layer-col.extract { border-top: 5px solid #0284c7; }
+  .layer-col.transform { border-top: 5px solid #d97706; }
+  .layer-col.load { border-top: 5px solid #059669; }
+  .layer-col.medallion { border-top: 5px solid #7c3aed; background: #faf5ff; }
+
+  .layer-header {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .layer-step {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 2px;
+  }
+  .external .layer-step { color: #475569; }
+  .extract .layer-step { color: #0284c7; }
+  .transform .layer-step { color: #b45309; }
+  .load .layer-step { color: #047857; }
+  .medallion .layer-step { color: #6d28d9; }
+
+  .layer-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .comp-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .comp-card.bronze { border-left: 4px solid #b45309; background: #fffbeb; }
+  .comp-card.silver { border-left: 4px solid #475569; background: #f8fafc; }
+  .comp-card.gold { border-left: 4px solid #eab308; background: #fefce8; }
+  .comp-type {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.5px;
+  }
+  .comp-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    font-family: 'Consolas', monospace;
+  }
+  .comp-desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #334155;
+  }
+  .comp-meta {
+    margin-top: 2px;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+    font-size: 10.5px;
+    font-family: 'Consolas', monospace;
+    color: #0f172a;
+    background: #f8fafc;
+    padding: 5px 7px;
+    border-radius: 4px;
+  }
+  .shared-bar {
+    margin-top: 18px;
+    background: #f1f5f9;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .shared-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    font-family: 'Consolas', monospace;
+  }
+  .shared-items {
+    display: flex;
+    gap: 12px;
+    font-size: 11.5px;
+    color: #334155;
+  }
+  .shared-item {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-family: 'Consolas', monospace;
+  }
+  .footer-legend {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #475569;
+  }
+</style>
+</head>
+<body>
+  <div class="diagram-frame">
+    <div class="header">
+      <span class="badge">Arquitetura de Software &amp; Engenharia de Dados • C4 Component &amp; Medallion View</span>
+      <h1>Arquitetura do Pipeline Automatizado SIA/SUS – CEAF Bahia (2010–2025)</h1>
+      <p>Padrão Pipe-and-Filter desacoplado com Automação Robótica de Navegador (Playwright), Higienização Vetorizada (Pandas) e Data Lakehouse Local em Três Camadas</p>
+    </div>
+
+    <div class="orchestrator-bar">
+      <div class="orch-left">
+        <span class="orch-tag">CLI Entrypoint</span>
+        <div>
+          <div class="orch-title">Orquestrador Central de Pipeline — <code>main.py</code> (Dynamic Module Loader via <code>importlib.import_module</code>)</div>
+          <div class="orch-sub">Coordena a execução sequencial ou isolada dos estágios de extração, transformação e carga analítica</div>
+        </div>
+      </div>
+      <div class="orch-flags">
+        <span class="flag-pill">--stage all</span>
+        <span class="flag-pill">--stage extract</span>
+        <span class="flag-pill">--stage transform</span>
+        <span class="flag-pill">--stage load</span>
+      </div>
+    </div>
+
+    <div class="layers-grid">
+      <!-- COL 1: EXTERNAL -->
+      <div class="layer-col external">
+        <div class="layer-header">
+          <span class="layer-step">Camada Externa</span>
+          <div class="layer-title">Fontes Governamentais (CGI / DATASUS)</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Sistema Legado Externo]</span>
+          <div class="comp-name">TABNET SIA/SUS (Bahia)</div>
+          <div class="comp-desc">Motor CGI <code>deftohtm.exe</code> operando sobre arquivos binários mensais de produção ambulatorial da Bahia.</div>
+          <div class="comp-meta">Endpoint: sia/cnv/qaba.def<br/>Arquivos: qaba{AA}{01..12}.dbf<br/>Encoding: ISO-8859-1 (Latin-1)</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Sistema Legado Externo]</span>
+          <div class="comp-name">TABNET Demografia IBGE</div>
+          <div class="comp-desc">Estimativas populacionais residentes por Macrorregião de Saúde (RIPSA / CGIAE / SVSA / MS).</div>
+          <div class="comp-meta">Endpoint: ibge/cnv/popsvs2024br.def<br/>Arquivos: pop{AA}.dbf<br/>Filtro UF: "5" (Bahia)</div>
+        </div>
+      </div>
+
+      <!-- COL 2: EXTRACT -->
+      <div class="layer-col extract">
+        <div class="layer-header">
+          <span class="layer-step">Estágio 1 • Ingestão (RPA)</span>
+          <div class="layer-title">Módulos de Extração Web</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Componente Python / Playwright]</span>
+          <div class="comp-name">app/0_extract.py</div>
+          <div class="comp-desc">Extrator demográfico automatizado via Chromium. Configura Linha = <em>Macrorregião_de_Saúde</em>, Coluna = <em>--Não-Ativa--</em> e UF = Bahia.</div>
+          <div class="comp-meta">Eventos: expect_popup() &rarr; expect_download()<br/>Saída: 1_raw/População/{ano}.csv</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Componente Python / Playwright]</span>
+          <div class="comp-name">app/1_extract.py</div>
+          <div class="comp-desc">Extrator multidimensional SIA/SUS. Cruza <em>Procedimento</em> &times; <em>Macrorregião de Saúde</em> para 7 métricas financeiras/físicas do CEAF.</div>
+          <div class="comp-meta">Filtros DOM: #fig8 (Grupo 6: Medicamentos)<br/>#fig9 (Subgrupo 55: CEAF 06.04)<br/>Validação: "Nenhum registro selecionado"</div>
+        </div>
+      </div>
+
+      <!-- COL 3: TRANSFORM -->
+      <div class="layer-col transform">
+        <div class="layer-header">
+          <span class="layer-step">Estágio 2 • Higienização</span>
+          <div class="layer-title">Motor de Transformação</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Componente Python / Pandas]</span>
+          <div class="comp-name">app/2_transform.py</div>
+          <div class="comp-desc">Sanitização estrutural de CSVs híbridos legados, decodificação <code>latin-1</code> e consolidação longitudinal de séries históricas.</div>
+          <div class="comp-meta"><strong>Regra População (NFKD):</strong><br/>skiprows=4 | skipfooter=9 | sep=";"</div>
+          <div class="comp-meta"><strong>Regra SIA/SUS CEAF:</strong><br/>skiprows=5 | skipfooter=14 | sep=";"<br/>Remove linha "Total" e notas técnicas</div>
+          <div class="comp-meta"><strong>Enriquecimento Temporal:</strong><br/>frame["Ano"] = csv_file.stem<br/>pd.concat(frames, ignore_index=True)</div>
+        </div>
+      </div>
+
+      <!-- COL 4: LOAD & CURATION -->
+      <div class="layer-col load">
+        <div class="layer-header">
+          <span class="layer-step">Estágio 3 • Modelagem</span>
+          <div class="layer-title">Carga e Curadoria Analítica</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Componente Python / Pandas]</span>
+          <div class="comp-name">app/3_load.py :: load_all()</div>
+          <div class="comp-desc">Persiste os DataFrames longitudinais higienizados em planilhas intermediárias estruturadas (Camada Silver).</div>
+          <div class="comp-meta">Engine: openpyxl (&ge;3.1.5)<br/>Destino: data/2_processed/{métrica}.xlsx</div>
+        </div>
+        <div class="comp-card">
+          <span class="comp-type">[Componente Python / Pandas]</span>
+          <div class="comp-name">app/3_load.py :: create_curated()</div>
+          <div class="comp-desc">Executa <em>unpivoting</em> (<code>melt</code>) das 9 macrorregiões, parsing numérico PT-BR, preservação de nulos estruturais (<code>"-" &rarr; None</code>) e junção relacional.</div>
+          <div class="comp-meta">Merge Métricas: outer (validate="one_to_one")<br/>Merge População: left (validate="many_to_one")<br/>Chave: [Procedimento, Macrorregião, Período]</div>
+        </div>
+      </div>
+
+      <!-- COL 5: MEDALLION STORAGE -->
+      <div class="layer-col medallion">
+        <div class="layer-header">
+          <span class="layer-step">Persistência Local</span>
+          <div class="layer-title">Data Lakehouse (Medallion)</div>
+        </div>
+        <div class="comp-card bronze">
+          <span class="comp-type">[Camada Bronze • Raw Zone]</span>
+          <div class="comp-name">data/1_raw/</div>
+          <div class="comp-desc">CSVs brutos imutáveis particionados por métrica e ano (2010–2025).</div>
+          <div class="comp-meta">80 arquivos .csv (ISO-8859-1)</div>
+        </div>
+        <div class="comp-card silver">
+          <span class="comp-type">[Camada Silver • Processed Zone]</span>
+          <div class="comp-name">data/2_processed/</div>
+          <div class="comp-desc">Tabelas longitudinais limpas em formato matricial (Procedimento &times; Macrorregiões + Ano).</div>
+          <div class="comp-meta">População.xlsx + Métricas (.xlsx)</div>
+        </div>
+        <div class="comp-card gold">
+          <span class="comp-type">[Camada Gold • Curated Zone]</span>
+          <div class="comp-name">data/3_curated/</div>
+          <div class="comp-desc">Base analítica final pronta para modelagem farmacoeconômica, BI e inferência estatística.</div>
+          <div class="comp-meta">CEAF 2010 a 2025.xlsx<br/>(26.901 registros &times; 8 variáveis)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shared-bar">
+      <div class="shared-title">Módulo Transversal de Configuração: <code>app/utils.py</code></div>
+      <div class="shared-items">
+        <span class="shared-item">PROJECT_ROOT / DATA_DIR (pathlib.Path)</span>
+        <span class="shared-item">TABNET_CONTENTS (7 pares Rótulo CGI &rarr; Pasta)</span>
+        <span class="shared-item">YEARS (Janela Temporal Configurável)</span>
+        <span class="shared-item">TABNET_URL &amp; TABNET_URL_POPULATION</span>
+      </div>
+    </div>
+
+    <div class="footer-legend">
+      <span><strong>Governança e Reprodutibilidade:</strong> Gerenciamento determinístico de pacotes via <code>uv.lock</code> • Python &ge; 3.12 • Playwright &ge; 1.62.0 • Pandas &ge; 3.0.5</span>
+      <span><strong>Escopo Analítico:</strong> 313 Procedimentos CEAF &times; 9 Macrorregiões de Saúde da Bahia (2010–2025)</span>
+    </div>
+  </div>
+</body>
+</html>

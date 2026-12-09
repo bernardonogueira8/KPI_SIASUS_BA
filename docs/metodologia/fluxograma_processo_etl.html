@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+    padding: 32px;
+    width: 1480px;
+  }
+  .diagram-frame {
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 28px;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .header .badge {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .header p {
+    font-size: 13px;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .phases-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .phase-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+  .phase-box.p1 { border-top: 5px solid #0284c7; }
+  .phase-box.p2 { border-top: 5px solid #2563eb; }
+  .phase-box.p3 { border-top: 5px solid #d97706; }
+  .phase-box.p4 { border-top: 5px solid #059669; }
+
+  .phase-head {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .phase-num {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+  }
+  .phase-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 2px;
+  }
+  .step-node {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: #1e293b;
+    position: relative;
+  }
+  .step-node strong {
+    color: #0f172a;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+  .step-node code {
+    font-family: 'Consolas', monospace;
+    background: #e2e8f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 10.5px;
+  }
+  .decision-node {
+    background: #fef9c3;
+    border: 1.5px solid #eab308;
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    color: #713f12;
+  }
+  .decision-node strong {
+    display: block;
+    color: #854d0e;
+    font-size: 11.5px;
+    margin-bottom: 2px;
+  }
+  .output-node {
+    background: #ecfdf5;
+    border: 1.5px solid #10b981;
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    color: #065f46;
+    font-weight: 600;
+  }
+  .arrow-down {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1;
+    margin: -3px 0;
+  }
+  .validation-strip {
+    margin-top: 18px;
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 9px;
+    padding: 14px 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .val-item {
+    border-left: 3px solid #38bdf8;
+    padding-left: 10px;
+  }
+  .val-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #38bdf8;
+    text-transform: uppercase;
+  }
+  .val-desc {
+    font-size: 11.5px;
+    color: #e2e8f0;
+    margin-top: 3px;
+  }
+</style>
+</head>
+<body>
+  <div class="diagram-frame">
+    <div class="header">
+      <span class="badge">Fluxograma Algorítmico de Engenharia de Processos • Execução End-to-End</span>
+      <h1>Fluxo Operacional de Extração, Sanitização, Unpivoting e Integração Relacional</h1>
+      <p>Detalhamento sequencial das rotinas algorítmicas, árvores de decisão, controles de exceção e garantias de integridade de dados</p>
+    </div>
+
+    <div class="phases-container">
+      <!-- FASE 1 -->
+      <div class="phase-box p1">
+        <div class="phase-head">
+          <div class="phase-num">Fase 1 • app/0_extract.py</div>
+          <div class="phase-title">Ingestão Demográfica (IBGE)</div>
+        </div>
+        <div class="step-node">
+          <strong>1.1 Inicialização do Browser</strong>
+          Instancia <code>playwright.chromium.launch()</code>, contexto isolado e página HTTP com <code>timeout=60.000ms</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="step-node">
+          <strong>1.2 Parametrização DOM (CGI)</strong>
+          Navega para <code>popsvs2024br.def</code>.<br/>
+          • Linha: <code>Macrorregião_de_Saúde</code><br/>
+          • Coluna: <code>--Não-Ativa--</code><br/>
+          • Expande <code>#fig2</code> &rarr; UF: <code>"5"</code> (Bahia).
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="decision-node">
+          <strong>1.3 Decisão: Período Disponível?</strong>
+          Inspeciona <code>option</code> em <em>Períodos Disponíveis</em>. Verifica se <code>pop{AA}.dbf &isin; available_periods</code>. Se ausente, ignora o ano com log.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="step-node">
+          <strong>1.4 Captura Assíncrona de Pop-up e CSV</strong>
+          Aciona botão <code>Mostra</code> sob contexto <code>expect_popup()</code> e dispara <code>Copia como .CSV</code> sob <code>expect_download()</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="output-node">
+          Persistência Bruta:<br/><code>data/1_raw/População/{ano}.csv</code>
+        </div>
+      </div>
+
+      <!-- FASE 2 -->
+      <div class="phase-box p2">
+        <div class="phase-head">
+          <div class="phase-num">Fase 2 • app/1_extract.py</div>
+          <div class="phase-title">Ingestão SIA/SUS (CEAF)</div>
+        </div>
+        <div class="step-node">
+          <strong>2.1 Laço Bidimensional</strong>
+          Itera sobre as 7 métricas de <code>TABNET_CONTENTS</code> e sobre a série de anos em <code>YEARS</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="step-node">
+          <strong>2.2 Filtros SIGTAP no DOM</strong>
+          Em <code>sia/cnv/qaba.def</code>:<br/>
+          • Linha: <code>Procedimento</code><br/>
+          • Coluna: <code>Macrorregião de Saúde</code><br/>
+          • Conteúdo: Métrica atual<br/>
+          • Click <code>#fig8</code> &rarr; Grupo <code>"6"</code> (Medicamentos)<br/>
+          • Click <code>#fig9</code> &rarr; Subgrupo <code>"55"</code> (CEAF)
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="decision-node">
+          <strong>2.3 Intersecção de Meses &amp; Validação</strong>
+          Filtra <code>qaba{AA}{12..01}.dbf</code> válidos no DOM. Na pop-up, aguarda 3s por <code>"Nenhum registro selecionado"</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="output-node">
+          Persistência Bruta:<br/><code>data/1_raw/{métrica}/{ano}.csv</code>
+        </div>
+      </div>
+
+      <!-- FASE 3 -->
+      <div class="phase-box p3">
+        <div class="phase-head">
+          <div class="phase-num">Fase 3 • app/2_transform.py</div>
+          <div class="phase-title">Sanitização e Normalização</div>
+        </div>
+        <div class="step-node">
+          <strong>3.1 Varredura e Classificação Unicode</strong>
+          Ordena <code>*.csv</code> em cada pasta. Normaliza nome da pasta via <code>unicodedata.normalize("NFKD")</code> + <code>casefold()</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="decision-node">
+          <strong>3.2 Regra Condicional de Recorte</strong>
+          • <b>População:</b> <code>skiprows=4, skipfooter=9</code><br/>
+          • <b>SIA/SUS:</b> <code>skiprows=5, skipfooter=14</code><br/>
+          Leitura via <code>pd.read_csv(encoding="latin-1", sep=";", engine="python")</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="step-node">
+          <strong>3.3 Imputação Temporal e Concatenação</strong>
+          Injeta coluna <code>frame["Ano"] = csv_file.stem</code> e unifica série longitudinal com <code>pd.concat(frames, ignore_index=True)</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="output-node">
+          Carga Intermediária (<code>load_all</code>):<br/><code>data/2_processed/{métrica}.xlsx</code>
+        </div>
+      </div>
+
+      <!-- FASE 4 -->
+      <div class="phase-box p4">
+        <div class="phase-head">
+          <div class="phase-num">Fase 4 • app/3_load.py</div>
+          <div class="phase-title">Curadoria e Junção Relacional</div>
+        </div>
+        <div class="step-node">
+          <strong>4.1 Validação de Esquema e Unpivoting</strong>
+          Verifica colunas <code>{"Procedimento", "Ano", "Total"}</code>, descarta <code>Total</code> e aplica <code>dataset.melt()</code> nas 9 Macrorregiões.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="step-node">
+          <strong>4.2 Tipagem e Tratamento de Nulos</strong>
+          Converte padrão numérico PT-BR (<code>1.234,56 &rarr; 1234.56</code>). Símbolos <code>"-"</code> são convertidos em <code>None</code> (sem imputar zero).
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="decision-node">
+          <strong>4.3 Junções com Validação de Cardinalidade</strong>
+          • Métricas: <code>merge(how="outer", validate="one_to_one")</code> em <code>[Procedimento, Macrorregião, Período]</code>.<br/>
+          • População: <code>merge(how="left", validate="many_to_one")</code> em <code>[Macrorregião, Período]</code>.
+        </div>
+        <div class="arrow-down">&darr;</div>
+        <div class="output-node">
+          Ordenação Estável (<code>kind="stable"</code>) &amp; Exportação:<br/><code>data/3_curated/CEAF 2010 a 2025.xlsx</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="validation-strip">
+      <div class="val-item">
+        <div class="val-title">Tolerância a Falhas (RPA)</div>
+        <div class="val-desc">Acumulação de exceções em <code>failures[]</code> com fechamento garantido de <code>popup</code>, <code>context</code> e <code>browser</code> via blocos <code>try/finally</code> aninhados.</div>
+      </div>
+      <div class="val-item">
+        <div class="val-title">Integridade de Chave Primária</div>
+        <div class="val-desc">Verificação explícita de <code>isna().any()</code> e <code>duplicated(keys).any()</code> antes de cada operação de junção relacional.</div>
+      </div>
+      <div class="val-item">
+        <div class="val-title">Rigor Estatístico (Missing Data)</div>
+        <div class="val-desc">Distinção estrita entre ausência de registro/dispensação (<code>"-" &rarr; NaN</code>) e valor zero real, prevenindo distorções em médias e séries.</div>
+      </div>
+      <div class="val-item">
+        <div class="val-title">Determinismo na Ordenação</div>
+        <div class="val-desc">Uso de algoritmo <em>Timsort/Mergesort</em> estável (<code>kind="stable"</code>) sobre <code>[Período, Macrorregião, Procedimento]</code> para reprodutibilidade exata.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
